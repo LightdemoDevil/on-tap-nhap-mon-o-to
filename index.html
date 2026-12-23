@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ôn tập Nhập môn Ô tô - 300 câu hỏi</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="app-shell">
@@ -107,9 +107,13 @@
     <!-- ==================== EXAM VIEW ==================== -->
     <section id="view-exam" class="view">
       <header class="exam-top-bar">
+        <button id="exam-back" class="icon-circle-light" aria-label="Về trang chủ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
         <div class="exam-counter-pill" id="exam-counter">1/30</div>
         <div class="exam-timer" id="exam-timer">20:00</div>
-        <button id="btn-submit-exam" class="pill-btn-blue" type="button">Nộp bài</button>
       </header>
 
       <!-- Compact numbered grid (15 per row on wider screens, wraps cleanly) -->
@@ -243,6 +247,6 @@
   </div>
 
   <script src="questions.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

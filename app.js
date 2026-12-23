@@ -587,6 +587,11 @@
       btn.addEventListener("click", () => {
         if (item.userKey !== null) return;
         item.userKey = opt.key;
+        store.progress[item.q.id] = {
+          status: opt.key === item.correctKey ? "correct" : "wrong",
+          pickedKey: opt.key,
+        };
+        saveStore();
         renderExam();
       });
       optsEl.appendChild(btn);
@@ -748,7 +753,11 @@
   });
 
   // Exam controls
-  byId("btn-submit-exam").addEventListener("click", () => submitExam(false));
+  byId("exam-back").addEventListener("click", () => {
+    stopExamTimer();
+    renderHome();
+    switchView("home");
+  });
 
   byId("exam-prev").addEventListener("click", () => {
     if (state.examIndex > 0) {
