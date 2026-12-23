@@ -538,7 +538,9 @@
       btn.type = "button";
       btn.className = "mini-tile";
       btn.textContent = i + 1;
-      if (it.userKey) btn.classList.add("answered");
+      if (it.userKey) {
+        btn.classList.add(it.userKey === it.correctKey ? "correct" : "wrong");
+      }
       if (i === idx) btn.classList.add("current");
       if (state.examFlags[i]) btn.classList.add("flagged");
       btn.addEventListener("click", () => {
@@ -558,24 +560,50 @@
     // Images
     renderImages(byId("exam-images"), item.q.images);
 
-    // Options
+    // Options (auto-grade immediately on selection)
     const optsEl = byId("exam-options");
     optsEl.innerHTML = "";
+    const answered = item.userKey !== null;
     item.options.forEach((opt, oi) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-card";
-      if (item.userKey === opt.key) btn.classList.add("selected-exam");
+
+      let radioIcon = "";
+      if (answered) {
+        if (opt.key === item.correctKey) {
+          btn.classList.add("state-correct");
+          radioIcon = "✓";
+        } else if (opt.key === item.userKey) {
+          btn.classList.add("state-wrong-picked");
+          radioIcon = "✕";
+        }
+      }
+
       btn.innerHTML = `
-        <span class="option-radio"></span>
+        <span class="option-radio">${radioIcon}</span>
         <span class="option-label-text">${oi + 1}. ${opt.text}</span>
       `;
       btn.addEventListener("click", () => {
+        if (item.userKey !== null) return;
         item.userKey = opt.key;
         renderExam();
       });
       optsEl.appendChild(btn);
     });
+
+    // Answer hint banner
+    const hintEl = byId("exam-hint");
+    if (answered) {
+      const isOk = item.userKey === item.correctKey;
+      const correctPos = item.options.findIndex((o) => o.key === item.correctKey) + 1;
+      hintEl.className = `answer-hint ${isOk ? "ok" : "bad"}`;
+      hintEl.textContent = isOk
+        ? `Chính xác! Đáp án đúng là lựa chọn ${correctPos}.`
+        : `Chưa đúng. Đáp án đúng là lựa chọn ${correctPos}.`;
+    } else {
+      hintEl.className = "answer-hint hidden";
+    }
   }
 
   function submitExam(auto = false) {

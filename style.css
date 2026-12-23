@@ -800,10 +800,20 @@ html, body {
   color: var(--blue-text);
 }
 
+.mini-tile.correct {
+  background: var(--green-card);
+  border-color: var(--green-border);
+  color: #166534;
+}
+
+.mini-tile.wrong {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: #9a3412;
+}
+
 .mini-tile.current {
   border: 2px solid var(--blue-border);
-  background: #d8eef8;
-  color: #0b4a66;
   font-weight: 800;
 }
 
