@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn tập Nhập môn Ô tô - 300 câu hỏi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <header class="home-header">
+        <div class="home-title-wrap">
+          <h1>Ôn tập Nhập môn Ô tô</h1>
+          <p class="home-subtitle">Ngân hàng 300 câu hỏi trắc nghiệm</p>
+        </div>
+      </header>
+
+      <div class="home-body">
+        <!-- Search bar -->
+        <div class="search-box">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="search-input" type="text" placeholder="Tìm kiếm câu hỏi..." autocomplete="off" />
+          <button id="search-clear" class="search-clear hidden" aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <!-- Search results container -->
+        <div id="search-results" class="search-results hidden"></div>
+
+        <!-- Home sections -->
+        <div id="home-sections">
+          <!-- Exam quick card -->
+          <div class="card exam-hero-card" id="btn-start-exam">
+            <div class="exam-hero-left">
+              <div class="exam-hero-title">Thi thử ngẫu nhiên</div>
+              <div class="exam-hero-sub">30 câu hỏi • 20 phút • Đạt 24/30</div>
+            </div>
+            <button class="pill-btn-blue" type="button">Bắt đầu</button>
+          </div>
+
+          <!-- Shuffle toggles -->
+          <div class="card toggle-card">
+            <label class="toggle-row">
+              <span>Xáo trộn vị trí câu hỏi</span>
+              <input type="checkbox" id="toggle-shuffle-q" checked />
+              <span class="ios-switch"></span>
+            </label>
+            <div class="row-divider"></div>
+            <label class="toggle-row">
+              <span>Xáo trộn vị trí đáp án</span>
+              <input type="checkbox" id="toggle-shuffle-a" checked />
+              <span class="ios-switch"></span>
+            </label>
+          </div>
+
+          <!-- Chapter / Part list (matches screenshot 2 right edge) -->
+          <div class="section-list" id="section-list"></div>
+
+          <!-- Reset all button -->
+          <button id="btn-reset-all" class="reset-all-btn" type="button">Xóa toàn bộ tiến độ ôn tập</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRACTICE / REVIEW VIEW ==================== -->
+    <section id="view-practice" class="view">
+      <header class="top-bar">
+        <button id="practice-back" class="icon-circle-light" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div id="practice-title" class="top-bar-title">Phần I. Câu hỏi dễ</div>
+        <button id="practice-reset" class="icon-circle-blue" aria-label="Làm lại &amp; xáo đề" title="Làm lại & xáo đề">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Horizontal question tabs -->
+      <div id="practice-tabs" class="question-tabs"></div>
+
+      <!-- Question body -->
+      <main id="practice-scroll" class="practice-body">
+        <div id="practice-question-text" class="question-text"></div>
+        <div id="practice-images" class="question-images"></div>
+        <div id="practice-options" class="options-list"></div>
+        <div id="practice-hint" class="answer-hint hidden"></div>
+      </main>
+
+      <!-- Bottom sheet grid drawer -->
+      <div id="practice-sheet" class="bottom-sheet">
+        <button id="sheet-toggle" class="sheet-handle-btn" type="button" aria-label="Đóng mở bảng câu hỏi">
+          <span class="sheet-grabber"></span>
+        </button>
+        <div id="practice-grid" class="q-grid-6 sheet-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM VIEW ==================== -->
+    <section id="view-exam" class="view">
+      <header class="exam-top-bar">
+        <div class="exam-counter-pill" id="exam-counter">1/30</div>
+        <div class="exam-timer" id="exam-timer">20:00</div>
+        <button id="btn-submit-exam" class="pill-btn-blue" type="button">Nộp bài</button>
+      </header>
+
+      <!-- Compact numbered grid (15 per row on wider screens, wraps cleanly) -->
+      <div class="exam-mini-grid-wrap">
+        <div id="exam-mini-grid" class="exam-mini-grid"></div>
+      </div>
+
+      <!-- Question area -->
+      <main class="exam-body">
+        <div id="exam-question-text" class="question-text"></div>
+        <div id="exam-images" class="question-images"></div>
+        <div id="exam-options" class="options-list"></div>
+      </main>
+
+      <!-- Floating bottom nav bar (matches screenshot 3) -->
+      <footer class="exam-bottom-bar">
+        <div class="float-pill">
+          <button id="exam-prev" class="float-btn" aria-label="Câu trước">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="exam-toggle-grid" class="float-btn" aria-label="Mở bảng câu hỏi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="float-pill">
+          <button id="exam-flag" class="float-btn" aria-label="Đánh dấu câu hỏi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+          </button>
+          <button id="exam-next" class="float-btn" aria-label="Câu tiếp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== RESULT VIEW ==================== -->
+    <section id="view-result" class="view">
+      <header class="top-bar">
+        <button id="result-back" class="icon-circle-light" aria-label="Về trang chủ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div id="result-title" class="top-bar-title">Thi thử - Đề 1</div>
+        <div class="result-top-actions">
+          <button id="result-retry" class="icon-circle-light" aria-label="Thi lại đề mới" title="Thi lại đề mới">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="result-body">
+        <!-- Summary card -->
+        <div id="result-card" class="result-card pass">
+          <div class="result-card-head">
+            <span id="result-badge" class="result-badge">✓</span>
+            <span id="result-status-text">Chúc mừng! Bạn đã ĐẠT</span>
+          </div>
+          <div class="result-card-mid">
+            <div>
+              <div class="result-label">Điểm của bạn</div>
+              <div id="result-score" class="result-score">28/30</div>
+              <div id="result-pass-note" class="result-pass-note">Điểm đạt là 24/30 câu</div>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" class="progress-ring">
+                <circle class="ring-bg" cx="50" cy="50" r="42" />
+                <circle id="ring-fg" class="ring-fg" cx="50" cy="50" r="42" />
+              </svg>
+              <div id="result-percent" class="ring-text">93%</div>
+            </div>
+          </div>
+          <div class="result-card-foot">
+            <div>
+              <div class="result-label">Thời gian làm bài</div>
+              <div id="result-time-used" class="result-time">00:00</div>
+            </div>
+            <div>
+              <div class="result-label">Thời gian còn lại</div>
+              <div id="result-time-left" class="result-time">20:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Filter tabs -->
+        <div class="result-filters">
+          <button class="filter-tab active" data-filter="all" type="button">
+            <span class="filter-num"><b id="cnt-all">30</b> <span class="sym">Σ</span></span>
+            <span class="filter-lbl">Tất cả</span>
+          </button>
+          <button class="filter-tab" data-filter="correct" type="button">
+            <span class="filter-num green"><b id="cnt-correct">0</b> <span class="sym">✓</span></span>
+            <span class="filter-lbl">Đúng</span>
+          </button>
+          <button class="filter-tab" data-filter="wrong" type="button">
+            <span class="filter-num red"><b id="cnt-wrong">0</b> <span class="sym">⊗</span></span>
+            <span class="filter-lbl">Sai</span>
+          </button>
+          <button class="filter-tab" data-filter="unanswered" type="button">
+            <span class="filter-num"><b id="cnt-unanswered">0</b> <span class="sym">!</span></span>
+            <span class="filter-lbl">Chưa làm</span>
+          </button>
+        </div>
+
+        <!-- Question grid -->
+        <div id="result-grid" class="q-grid-6"></div>
+        <div class="result-note">Nhấn vào số câu để xem lại câu hỏi và đáp án đúng.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div id="img-modal" class="img-modal hidden">
+    <img id="img-modal-target" src="" alt="Phóng to hình ảnh" />
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
